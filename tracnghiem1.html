@@ -187,6 +187,8 @@
     font-size: 0.82rem;
     flex-shrink: 0;
   }
+  /* The current random order writes A/B/C/D into the element itself. */
+  .opt-letter::before { content: none !important; }
   .opt-text {
     flex: 1;
   }
