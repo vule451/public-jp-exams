@@ -6262,30 +6262,18 @@
   color: #b91c1c;
 }
 .btn-reset-quiz {
-  padding: 7px 14px;
+  padding: 13px 24px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #f8fafc;
   color: #0f172a;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
 }
 .btn-reset-quiz:hover {
   background: #e2e8f0;
 }
-.btn-show-result { padding: 9px 16px; border: 0; border-radius: 8px; background: var(--primary); color: #fff; font-size: .9rem; font-weight: 700; cursor: pointer; }
-.result-modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(15,23,42,.55); }
-.result-modal.is-open { display: flex; }
-.result-dialog { width: min(100%, 420px); padding: 22px; border-radius: 14px; background: #fff; box-shadow: 0 15px 45px rgba(15,23,42,.25); }
-.result-dialog h2 { margin: 0 0 14px; font-size: 1.2rem; }
-.result-dialog p { margin: 8px 0; font-size: 1rem; }
-.result-dialog strong { color: #0f172a; }
-.result-dialog .result-correct { color: #15803d; }
-.result-dialog .result-wrong { color: #b91c1c; }
-.result-dialog .result-unanswered { color: #b45309; }
-.result-dialog-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
-.btn-close-result { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #0f172a; font-weight: 600; cursor: pointer; }
 @media (max-width: 600px) {
   .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6308,12 +6296,6 @@
 </header>
 
 <form id="quizForm">
-  <div class="toolbar">
-    <div class="toolbar-inner">
-      <a href="#s1" class="btn-refresh btn-state-0">↻ Làm mới (đảo câu)</a><a href="#s2" class="btn-refresh btn-state-1">↻ Làm mới (đảo câu)</a><a href="#s3" class="btn-refresh btn-state-2">↻ Làm mới (đảo câu)</a><a href="#s4" class="btn-refresh btn-state-3">↻ Làm mới (đảo câu)</a><a href="#s5" class="btn-refresh btn-state-4">↻ Làm mới (đảo câu)</a><a href="#s1" class="btn-refresh btn-state-5">↻ Làm mới (đảo câu)</a>
-    </div>
-  </div>
-
   <div class="container">
     
     <div class="q-card">
@@ -9842,10 +9824,7 @@
 <section id="quiz-summary" class="summary-box" aria-live="polite">
   <div class="summary-header">
     <h2 class="summary-title">Tổng kết kết quả làm bài</h2>
-    <div>
-      <button type="button" id="btn-show-result" class="btn-show-result">Xem kết quả</button>
-      <button type="button" id="btn-reset-quiz" class="btn-reset-quiz">Làm lại tất cả</button>
-    </div>
+    <button type="button" id="btn-reset-quiz" class="btn-reset-quiz">Làm lại</button>
   </div>
   <div class="summary-grid">
     <div class="stat-item">
@@ -9867,24 +9846,33 @@
   </div>
 </section>
 
-<div id="result-modal" class="result-modal" aria-hidden="true">
-  <div class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="result-dialog-title">
-    <h2 id="result-dialog-title">Kết quả làm bài</h2>
-    <p>Tổng số câu: <strong id="dialog-total">0</strong></p>
-    <p class="result-correct">Số câu đúng: <strong id="dialog-correct">0</strong></p>
-    <p class="result-wrong">Số câu sai: <strong id="dialog-wrong">0</strong></p>
-    <p class="result-unanswered">Chưa trả lời: <strong id="dialog-unanswered">0</strong></p>
-    <div class="result-dialog-actions"><button type="button" id="btn-close-result" class="btn-close-result">Đóng</button></div>
-  </div>
-</div>
-
 <script>
 (function () {
   const form = document.querySelector('form') || document.body;
   const resetBtn = document.getElementById('btn-reset-quiz');
-  const showResultBtn = document.getElementById('btn-show-result');
-  const closeResultBtn = document.getElementById('btn-close-result');
-  const resultModal = document.getElementById('result-modal');
+  const container = document.querySelector('.container');
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+
+  function shuffleQuiz() {
+    const cards = Array.from(container.querySelectorAll('.q-card'));
+    shuffle(cards).forEach((card, cardIndex) => {
+      card.style.order = String(cardIndex + 1);
+      const labels = Array.from(card.querySelectorAll('.options-grid .opt-label'));
+      shuffle(labels).forEach((label, optionIndex) => {
+        label.style.order = String(optionIndex + 1);
+        const letter = label.querySelector('.opt-letter');
+        if (letter) letter.textContent = String.fromCharCode(65 + optionIndex);
+      });
+    });
+    renumberQuestions(cards);
+  }
 
   function getVisibleCards() {
     return Array.from(document.querySelectorAll('.q-card')).filter(
@@ -9893,14 +9881,7 @@
   }
 
   function renumberQuestions(cards) {
-    const sorted = [...cards].sort((a, b) => {
-      const ra = a.getBoundingClientRect();
-      const rb = b.getBoundingClientRect();
-      if (Math.abs(ra.top - rb.top) > 4) {
-        return ra.top - rb.top;
-      }
-      return ra.left - rb.left;
-    });
+    const sorted = [...cards].sort((a, b) => Number(a.style.order) - Number(b.style.order));
 
     sorted.forEach((card, index) => {
       const numEl = card.querySelector('.q-num');
@@ -9938,31 +9919,6 @@
     return { total: cards.length, correct, wrong, unanswered };
   }
 
-  function showResult() {
-    const result = updateSummary(getVisibleCards());
-    document.getElementById('dialog-total').textContent = String(result.total);
-    document.getElementById('dialog-correct').textContent = String(result.correct);
-    document.getElementById('dialog-wrong').textContent = String(result.wrong);
-    document.getElementById('dialog-unanswered').textContent = String(result.unanswered);
-    resultModal.classList.add('is-open');
-    resultModal.setAttribute('aria-hidden', 'false');
-  }
-
-  function hideResult() {
-    resultModal.classList.remove('is-open');
-    resultModal.setAttribute('aria-hidden', 'true');
-  }
-
-  function syncQuizState() {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const cards = getVisibleCards();
-        renumberQuestions(cards);
-        updateSummary(cards);
-      });
-    });
-  }
-
   form.addEventListener('change', (event) => {
     if (event.target && event.target.matches('input[type="radio"].q-radio')) {
       updateSummary(getVisibleCards());
@@ -9974,26 +9930,20 @@
       document.querySelectorAll('input[type="radio"].q-radio').forEach((radio) => {
         radio.checked = false;
       });
-      syncQuizState();
-      hideResult();
+      if (window.history.replaceState) {
+        window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      }
+      shuffleQuiz();
+      updateSummary(getVisibleCards());
+      window.scrollTo(0, 0);
     });
   }
 
-  if (showResultBtn) showResultBtn.addEventListener('click', showResult);
-  if (closeResultBtn) closeResultBtn.addEventListener('click', hideResult);
-  if (resultModal) resultModal.addEventListener('click', (event) => {
-    if (event.target === resultModal) hideResult();
-  });
-
-  window.addEventListener('hashchange', syncQuizState);
-  window.addEventListener('resize', () => renumberQuestions(getVisibleCards()));
-  document.addEventListener('click', (event) => {
-    if (event.target.closest('a[href^="#s"]')) {
-      syncQuizState();
-    }
-  });
-
-  syncQuizState();
+  if (window.history.replaceState && window.location.hash) {
+    window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+  }
+  shuffleQuiz();
+  updateSummary(getVisibleCards());
 })();
 </script>
 
