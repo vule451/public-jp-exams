@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm Từ vựng Tiếng Nhật (96 Từ)</title>
+  <!-- Tải Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Nạp font Inter và Noto Sans JP / Noto Serif JP để hiển thị tiếng Nhật sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Inter', 'sans-serif'],
+            jpSerif: ['Noto Serif JP', 'serif'],
+          },
+          colors: {
+            sakura: {
+              50: '#fff1f3',
+              100: '#ffe4e8',
+              200: '#fecdd6',
+              500: '#e11d48',
+              600: '#be123c',
+              700: '#9f1239',
+            },
+            indigoJp: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    .jp-display {
+      font-family: 'Noto Sans JP', 'Noto Serif JP', sans-serif;
+      font-feature-settings: "palt";
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0 jp-display">
+          語
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Trắc nghiệm Từ vựng Tiếng Nhật
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+            96 từ không trùng lặp • Cách đọc Hiragana &amp; Nghĩa tiếng Việt
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-home"
+          type="button"
+          onclick="goToSetup()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          title="Quay lại màn hình chọn bài"
+        >
+          Chọn bài
+        </button>
+        <button
+          id="btn-theme"
+          type="button"
+          onclick="toggleTheme()"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+          title="Chuyển đổi giao diện sáng/tối"
+        >
+          <span id="theme-icon" class="text-base leading-none">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Màn hình thiết lập bài kiểm tra -->
+    <section id="setup-view" class="space-y-6 animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 mb-2">
+              Bộ dữ liệu chuẩn 96 từ riêng biệt
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              Thiết lập bài trắc nghiệm
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Mỗi từ vựng tạo thành 2 câu hỏi (1 câu cách đọc Hiragana + 1 câu nghĩa tiếng Việt), tổng cộng 192 câu hỏi trên 96 từ.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/70 px-4 py-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70 shrink-0">
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tổng từ vựng</div>
+              <div class="text-lg font-extrabold text-rose-600 dark:text-rose-400">96 từ</div>
+            </div>
+            <div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Đã loại lặp</div>
+              <div class="text-sm font-semibold text-slate-700 dark:text-slate-200 jp-display">家・機械・終わる</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bước 1: Chọn phần -->
+        <div class="mt-6">
+          <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">
+            1. Chọn phạm vi từ vựng
+          </label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="part-selector">
+            <button
+              type="button"
+              data-part="part1"
+              onclick="selectPart('part1')"
+              class="part-card text-left p-4 rounded-2xl border-2 border-rose-600 bg-rose-50/60 dark:bg-rose-950/30 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Phần 1 (48 từ đầu)</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-600 text-white">Từ 1 – 48</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Từ 文化ホール đến 楽しい (96 câu hỏi đọc &amp; nghĩa).
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-part="part2"
+              onclick="selectPart('part2')"
+              class="part-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Phần 2 (48 từ sau)</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Từ 49 – 96</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Từ 知らない đến 本屋 (96 câu hỏi đọc &amp; nghĩa).
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-part="all"
+              onclick="selectPart('all')"
+              class="part-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Tổng hợp đầy đủ (96 từ)</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">96 từ</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Ôn luyện toàn bộ 96 từ không trùng lặp (192 câu hỏi).
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bước 2: Chế độ lọc loại câu hỏi -->
+        <div class="mt-6">
+          <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">
+            2. Chế độ lọc câu hỏi
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="filter-selector">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="selectFilter('all')"
+              class="filter-btn px-4 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 font-semibold text-sm flex items-center justify-between transition cursor-pointer"
+            >
+              <span>Tất cả câu hỏi</span>
+              <span id="count-filter-all" class="text-xs px-2 py-0.5 rounded-full bg-indigo-600 text-white">96</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="reading"
+              onclick="selectFilter('reading')"
+              class="filter-btn px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-semibold text-sm flex items-center justify-between hover:border-indigo-300 transition cursor-pointer"
+            >
+              <span>Cách đọc Hiragana</span>
+              <span id="count-filter-reading" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">48</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="meaning"
+              onclick="selectFilter('meaning')"
+              class="filter-btn px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-semibold text-sm flex items-center justify-between hover:border-indigo-300 transition cursor-pointer"
+            >
+              <span>Nghĩa tiếng Việt</span>
+              <span id="count-filter-meaning" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">48</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bước 3: Tùy chọn xáo trộn -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Xáo trộn thứ tự câu hỏi</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Đảo ngẫu nhiên các câu hỏi mỗi lần làm bài</div>
+            </div>
+            <input
+              id="opt-shuffle-questions"
+              type="checkbox"
+              checked
+              class="w-5 h-5 accent-rose-600 rounded cursor-pointer"
+            />
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Xáo trộn 4 đáp án A/B/C/D</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Đổi vị trí đáp án đúng để tránh học vẹt vị trí</div>
+            </div>
+            <input
+              id="opt-shuffle-choices"
+              type="checkbox"
+              checked
+              class="w-5 h-5 accent-rose-600 rounded cursor-pointer"
+            />
+          </label>
+        </div>
+
+        <!-- Thông báo nếu có -->
+        <div id="setup-message" class="hidden mt-4 p-3.5 rounded-xl text-sm font-medium"></div>
+
+        <!-- Nút bắt đầu -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-100 dark:border-slate-800">
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Sẽ tạo <strong id="preview-question-count" class="text-rose-600 dark:text-rose-400">96</strong> câu hỏi trắc nghiệm (4 lựa chọn / câu).
+          </div>
+          <button
+            type="button"
+            onclick="startQuiz()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-rose-600/20 transition cursor-pointer"
+          >
+            Bắt đầu làm bài →
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung tra cứu nhanh danh sách 96 từ -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Danh sách 96 từ vựng không trùng lặp</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm vào từng thẻ từ để xem nhanh Hiragana và nghĩa tiếng Việt</p>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button
+              type="button"
+              onclick="renderVocabDirectory('all')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium cursor-pointer"
+            >
+              Tất cả (96)
+            </button>
+            <button
+              type="button"
+              onclick="renderVocabDirectory('part1')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium cursor-pointer"
+            >
+              Phần 1 (1–48)
+            </button>
+            <button
+              type="button"
+              onclick="renderVocabDirectory('part2')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium cursor-pointer"
+            >
+              Phần 2 (49–96)
+            </button>
+          </div>
+        </div>
+        <div id="vocab-directory" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Màn hình làm bài trắc nghiệm -->
+    <section id="quiz-view" class="hidden space-y-5 animate-fade-up">
+      <!-- Thanh thông tin & tiến độ -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="badge-part" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
+              Phần 1
+            </span>
+            <span id="badge-mode" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              Tất cả câu hỏi
+            </span>
+            <span id="badge-question-index" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+              Câu 1 / 96
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-emerald-600 dark:text-emerald-400">Đúng: <strong id="live-correct">0</strong></span>
+            <span class="text-rose-600 dark:text-rose-400">Sai: <strong id="live-wrong">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ -->
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full bg-gradient-to-r from-rose-500 to-indigo-600 transition-all duration-300 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Thẻ câu hỏi -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <span id="question-type-label" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            Cách đọc Hiragana
+          </span>
+          <button
+            id="btn-hint"
+            type="button"
+            onclick="toggleHint()"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 transition cursor-pointer"
+          >
+            💡 Gợi ý
+          </button>
+        </div>
+
+        <!-- Từ tiếng Nhật nổi bật -->
+        <div class="my-4 p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-center">
+          <div id="question-word" class="jp-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-wide leading-snug">
+            文化ホール
+          </div>
+          <p id="question-prompt" class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium">
+            Chọn cách đọc Hiragana đúng cho từ trên:
+          </p>
+        </div>
+
+        <!-- Khung gợi ý (ẩn mặc định) -->
+        <div id="hint-box" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200 animate-fade-up">
+          <span class="font-bold">Gợi ý:</span> <span id="hint-text"></span>
+        </div>
+
+        <!-- 4 đáp án lựa chọn -->
+        <div id="choices-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <!-- Khung phản hồi giải thích ngay khi chọn đáp án -->
+        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="text-xl leading-none mt-0.5"></div>
+            <div class="space-y-1 text-sm">
+              <div id="feedback-title" class="font-bold text-base"></div>
+              <p id="feedback-detail" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+              <p id="feedback-vocab-info" class="text-xs sm:text-sm pt-1 text-slate-600 dark:text-slate-400 jp-display"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Điều hướng câu hỏi -->
+        <div class="mt-7 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button
+            id="btn-prev"
+            type="button"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            ← Câu trước
+          </button>
+
+          <button
+            id="btn-next"
+            type="button"
+            onclick="nextQuestion()"
+            class="px-6 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer"
+          >
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Màn hình tổng kết cuối bài -->
+    <section id="summary-view" class="hidden space-y-6 animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm text-center">
+        <div id="summary-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 mb-3">
+          Hoàn thành bài kiểm tra
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Kết quả tổng kết
+        </h2>
+        <p id="summary-subtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+
+        <!-- Thống kê điểm số -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 my-6">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Điểm số</div>
+            <div id="sum-score" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0/10</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Tỷ lệ chính xác</div>
+            <div id="sum-accuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300">Trả lời đúng</div>
+            <div id="sum-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+            <div class="text-xs text-rose-700 dark:text-rose-300">Trả lời sai / Bỏ qua</div>
+            <div id="sum-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Các nút hành động -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="btn-retry-wrong"
+            type="button"
+            onclick="retryWrongQuestions()"
+            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            🔁 Ôn lại câu sai (<span id="wrong-count-btn">0</span>)
+          </button>
+          <button
+            type="button"
+            onclick="restartCurrentQuiz()"
+            class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            Làm lại bài này
+          </button>
+          <button
+            type="button"
+            onclick="goToSetup()"
+            class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition cursor-pointer"
+          >
+            Đổi phần / Chế độ lọc
+          </button>
+        </div>
+      </div>
+
+      <!-- Chi tiết từng câu hỏi -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">
+          Chi tiết đáp án từng câu
+        </h3>
+        <div id="summary-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Dữ liệu 96 từ vựng tiếng Nhật không trùng lặp (đã loại bỏ các từ lặp: 家, 機械, 終わる).
+     * Phần 1: 48 từ đầu (index 0..47)
+     * Phần 2: 48 từ sau (index 48..95)
+     */
+    const VOCABULARY_96 = [
+      // --- PHẦN 1 (48 từ đầu) ---
+      { id: 1, part: 1, word: "文化ホール", reading: "ぶんかホール", romaji: "bunka hōru", meaning: "Hội trường văn hóa / Trung tâm văn hóa", note: "文化 (ぶんか: văn hóa) + ホール (hội trường)." },
+      { id: 2, part: 1, word: "午前", reading: "ごぜん", romaji: "gozen", meaning: "Buổi sáng (trước 12h trưa)", note: "Trái nghĩa với 午後 (ごご: buổi chiều)." },
+      { id: 3, part: 1, word: "世界", reading: "せかい", romaji: "sekai", meaning: "Thế giới", note: "世 (thế/đời) + 界 (giới/ranh giới)." },
+      { id: 4, part: 1, word: "歌", reading: "うた", romaji: "uta", meaning: "Bài hát / Ca khúc", note: "Danh từ chỉ bài hát; động từ 'hát' là 歌う (うたう)." },
+      { id: 5, part: 1, word: "午後", reading: "ごご", romaji: "gogo", meaning: "Buổi chiều (sau 12h trưa)", note: "Trái nghĩa với 午前 (ごぜん: buổi sáng)." },
+      { id: 6, part: 1, word: "外国語", reading: "がいこくご", romaji: "gaikokugo", meaning: "Ngoại ngữ", note: "外国 (がいこく: nước ngoài) + 語 (ご: ngôn ngữ)." },
+      { id: 7, part: 1, word: "日本語", reading: "にほんご", romaji: "nihongo", meaning: "Tiếng Nhật", note: "日本 (にほん / にっぽん: Nhật Bản) + 語 (ご: tiếng/ngôn ngữ)." },
+      { id: 8, part: 1, word: "話す", reading: "はなす", romaji: "hanasu", meaning: "Nói / Trò chuyện", note: "Động từ nhóm 1 (u-verb), kết thúc bằng す." },
+      { id: 9, part: 1, word: "初めて", reading: "はじめて", romaji: "hajimete", meaning: "Lần đầu tiên", note: "Phó từ chỉ trải nghiệm lần đầu trong đời." },
+      { id: 10, part: 1, word: "参加する", reading: "さんかする", romaji: "sanka suru", meaning: "Tham gia", note: "Danh từ 参加 (さんか) + する." },
+      { id: 11, part: 1, word: "思う", reading: "おもう", romaji: "omou", meaning: "Nghĩ / Cảm thấy", note: "Động từ nhóm 1 (u-verb), chia thể て là 思って (おもって)." },
+      { id: 12, part: 1, word: "自分", reading: "じぶん", romaji: "jibun", meaning: "Bản thân / Tự mình", note: "Dùng chỉ chính mình hoặc đối phương trong ngữ cảnh phù hợp." },
+      { id: 13, part: 1, word: "悲しい", reading: "かなしい", romaji: "kanashii", meaning: "Buồn / Đau buồn", note: "Tính từ đuôi い biểu thị cảm xúc buồn bã." },
+      { id: 14, part: 1, word: "英語", reading: "えいご", romaji: "eigo", meaning: "Tiếng Anh", note: "英 (Anh) + 語 (ngôn ngữ)." },
+      { id: 15, part: 1, word: "上手", reading: "じょうず", romaji: "jōzu", meaning: "Giỏi / Khéo léo", note: "Tính từ đuôi な; trái nghĩa là 下手 (へた: kém/dở)." },
+      { id: 16, part: 1, word: "家", reading: "いえ", romaji: "ie", meaning: "Nhà / Ngôi nhà", note: "Chỉ tòa nhà/nơi ở; đọc là うち khi nhấn mạnh gia đình/nhà mình." },
+      { id: 17, part: 1, word: "形", reading: "かたち", romaji: "katachi", meaning: "Hình dạng / Hình dáng", note: "Danh từ chỉ hình thù, dáng vẻ." },
+      { id: 18, part: 1, word: "丸い", reading: "まるい", romaji: "marui", meaning: "Tròn / Hình tròn", note: "Tính từ đuôi い chỉ hình dáng tròn trịa." },
+      { id: 19, part: 1, word: "部屋", reading: "へや", romaji: "heya", meaning: "Căn phòng / Phòng", note: "Danh từ chỉ phòng trong nhà hoặc tòa nhà." },
+      { id: 20, part: 1, word: "動く", reading: "うごく", romaji: "ugoku", meaning: "Chuyển động / Di chuyển / Hoạt động", note: "Tự động từ nhóm 1 (u-verb)." },
+      { id: 21, part: 1, word: "教える", reading: "おしえる", romaji: "oshieru", meaning: "Dạy / Chỉ cho biết", note: "Động từ nhóm 2 (ru-verb), có thể mang nghĩa dạy học hoặc báo cho biết." },
+      { id: 22, part: 1, word: "持たない", reading: "もたない", romaji: "motanai", meaning: "Không cầm / Không mang theo", note: "Dạng phủ định của 持つ (もつ: cầm, nắm, mang theo)." },
+      { id: 23, part: 1, word: "隅", reading: "すみ", romaji: "sumi", meaning: "Góc (bên trong căn phòng, hộp...)", note: "Khác với 角 (かど: góc phố, cạnh ngoài)." },
+      { id: 24, part: 1, word: "集める", reading: "あつめる", romaji: "atsumeru", meaning: "Thu thập / Tập hợp", note: "Tha động từ nhóm 2 (ru-verb)." },
+      { id: 25, part: 1, word: "吸う", reading: "すう", romaji: "suu", meaning: "Hít vào / Hút (thuốc, không khí)", note: "Động từ nhóm 1 (u-verb), chia thể て là 吸って (すって)." },
+      { id: 26, part: 1, word: "入る", reading: "はいる", romaji: "hairu", meaning: "Đi vào / Vào", note: "Tự động từ nhóm 1 (u-verb); lưu ý đọc là はいる." },
+      { id: 27, part: 1, word: "便利", reading: "べんり", romaji: "benri", meaning: "Tiện lợi", note: "Tính từ đuôi な; trái nghĩa là 不便 (ふべん: bất tiện)." },
+      { id: 28, part: 1, word: "階段", reading: "かいだん", romaji: "kaidan", meaning: "Cầu thang", note: "階 (tầng/bậc) + 段 (bậc thang)." },
+      { id: 29, part: 1, word: "大きい", reading: "おおきい", romaji: "ōkii", meaning: "To / Lớn", note: "Tính từ đuôi い; trái nghĩa là 小さい (ちいさい: nhỏ)." },
+      { id: 30, part: 1, word: "声", reading: "こえ", romaji: "koe", meaning: "Giọng nói / Tiếng / Âm thanh phát ra", note: "Dùng cho giọng người, tiếng hát, tiếng kêu của động vật." },
+      { id: 31, part: 1, word: "出す", reading: "だす", romaji: "dasu", meaning: "Đưa ra / Lấy ra / Gửi (thư)", note: "Tha động từ nhóm 1 (u-verb), cặp với 出る (でる)." },
+      { id: 32, part: 1, word: "本当", reading: "ほんとう", romaji: "hontō", meaning: "Sự thật / Thật sự", note: "Thường dùng như danh từ hoặc phó từ: 本当に (thật sự)." },
+      { id: 33, part: 1, word: "重い", reading: "おもい", romaji: "omoi", meaning: "Nặng", note: "Tính từ đuôi い; trái nghĩa là 軽い (かるい: nhẹ)." },
+      { id: 34, part: 1, word: "落ちる", reading: "おちる", romaji: "ochiru", meaning: "Rơi / Rụng / Giảm (điểm, chất lượng)", note: "Tự động từ nhóm 2 (ru-verb)." },
+      { id: 35, part: 1, word: "運動", reading: "うんどう", romaji: "undō", meaning: "Vận động / Thể dục thể thao", note: "Danh từ / động từ 運動する (tập thể dục, vận động)." },
+      { id: 36, part: 1, word: "会員", reading: "かいいん", romaji: "kaiin", meaning: "Hội viên / Thành viên", note: "会 (hội) + 員 (viên)." },
+      { id: 37, part: 1, word: "機械", reading: "きかい", romaji: "kikai", meaning: "Máy móc / Thiết bị", note: "Chú ý phân biệt với 機会 (きかい: cơ hội)." },
+      { id: 38, part: 1, word: "正しく", reading: "ただしく", romaji: "tadashiku", meaning: "Một cách đúng đắn / Chính xác", note: "Dạng phó từ của tính từ 正しい (ただしい: đúng)." },
+      { id: 39, part: 1, word: "変な", reading: "へんな", romaji: "hen na", meaning: "Kỳ lạ / Lạ lùng", note: "Dạng định ngữ của tính từ đuôi な 変 (へん)." },
+      { id: 40, part: 1, word: "知っている", reading: "しっている", romaji: "shitte iru", meaning: "Biết / Đã biết", note: "Thể ている của 知る (しる), diễn tả trạng thái đang biết." },
+      { id: 41, part: 1, word: "終わる", reading: "おわる", romaji: "owaru", meaning: "Kết thúc / Xong", note: "Động từ nhóm 1 (u-verb)." },
+      { id: 42, part: 1, word: "座る", reading: "すわる", romaji: "suwaru", meaning: "Ngồi", note: "Động từ nhóm 1 (u-verb); trái nghĩa là 立つ (たつ: đứng)." },
+      { id: 43, part: 1, word: "押す", reading: "おす", romaji: "osu", meaning: "Nhấn / Ấn / Đẩy", note: "Động từ nhóm 1 (u-verb), ví dụ: ボタンを押す (nhấn nút)." },
+      { id: 44, part: 1, word: "元気", reading: "げんき", romaji: "genki", meaning: "Khỏe mạnh / Hoạt bát / Vui tươi", note: "Tính từ đuôi な, dùng phổ biến trong chào hỏi 元気ですか." },
+      { id: 45, part: 1, word: "ずっと", reading: "ずっと", romaji: "zutto", meaning: "Suốt / Mãi / Xa hơn nhiều", note: "Phó từ chỉ trạng thái kéo dài liên tục hoặc mức độ vượt trội." },
+      { id: 46, part: 1, word: "使う", reading: "つかう", romaji: "tsukau", meaning: "Sử dụng / Dùng", note: "Động từ nhóm 1 (u-verb), chia thể て là 使って (つかって)." },
+      { id: 47, part: 1, word: "説明", reading: "せつめい", romaji: "setsumei", meaning: "Giải thích / Sự giải thích", note: "Danh từ / động từ 説明する (giải thích)." },
+      { id: 48, part: 1, word: "楽しい", reading: "たのしい", romaji: "tanoshii", meaning: "Vui / Vui vẻ / Thú vị", note: "Tính từ đuôi い chỉ niềm vui khi tham gia hoạt động." },
+
+      // --- PHẦN 2 (48 từ sau) ---
+      { id: 49, part: 2, word: "知らない", reading: "しらない", romaji: "shiranai", meaning: "Không biết", note: "Dạng phủ định của 知る (しる: biết)." },
+      { id: 50, part: 2, word: "注意", reading: "ちゅうい", romaji: "chūi", meaning: "Chú ý / Lưu ý / Cảnh báo", note: "Danh từ / động từ 注意する (chú ý, cẩn thận)." },
+      { id: 51, part: 2, word: "勉強", reading: "べんきょう", romaji: "benkyō", meaning: "Học tập / Học", note: "Danh từ / động từ 勉強する (học tập)." },
+      { id: 52, part: 2, word: "多い", reading: "おおい", romaji: "ōi", meaning: "Nhiều (số lượng/mức độ)", note: "Tính từ đuôi い; trái nghĩa là 少ない (すくない: ít)." },
+      { id: 53, part: 2, word: "調べる", reading: "しらべる", romaji: "shiraberu", meaning: "Tra cứu / Điều tra / Kiểm tra", note: "Động từ nhóm 2 (ru-verb), ví dụ: 辞書で調べる (tra từ điển)." },
+      { id: 54, part: 2, word: "直す", reading: "なおす", romaji: "naosu", meaning: "Sửa chữa / Khắc phục / Chữa (lỗi, bệnh)", note: "Tha động từ nhóm 1 (u-verb)." },
+      { id: 55, part: 2, word: "動物園", reading: "どうぶつえん", romaji: "dōbutsuen", meaning: "Sở thú / Vườn bách thú", note: "動物 (どうぶつ: động vật) + 園 (えん: vườn)." },
+      { id: 56, part: 2, word: "一緒", reading: "いっしょ", romaji: "issho", meaning: "Cùng nhau / Cùng với", note: "Thường đi kèm trợ từ に: 一緒に (cùng nhau)." },
+      { id: 57, part: 2, word: "祝日", reading: "しゅくじつ", romaji: "shukujitsu", meaning: "Ngày lễ / Ngày nghỉ lễ", note: "祝 (chúc mừng) + 日 (ngày)." },
+      { id: 58, part: 2, word: "人参", reading: "にんじん", romaji: "ninjin", meaning: "Cà rốt", note: "Danh từ chỉ loại rau củ màu cam." },
+      { id: 59, part: 2, word: "背中", reading: "せなか", romaji: "senaka", meaning: "Cái lưng / Lưng", note: "Chỉ phần lưng của cơ thể." },
+      { id: 60, part: 2, word: "散歩する", reading: "さんぽする", romaji: "sanpo suru", meaning: "Đi dạo / Tản bộ", note: "Danh từ 散歩 (さんぽ) + する." },
+      { id: 61, part: 2, word: "買う", reading: "かう", romaji: "kau", meaning: "Mua", note: "Động từ nhóm 1 (u-verb), chia thể て là 買って (かって)." },
+      { id: 62, part: 2, word: "入り口", reading: "いりぐち", romaji: "iriguchi", meaning: "Lối vào / Cửa vào", note: "Trái nghĩa với 出口 (でぐち: lối ra)." },
+      { id: 63, part: 2, word: "使い方", reading: "つかいかた", romaji: "tsukaikata", meaning: "Cách sử dụng / Cách dùng", note: "Động từ 使う (bỏ ます) + 方 (かた: cách thức)." },
+      { id: 64, part: 2, word: "洗えない", reading: "あらえない", romaji: "araenai", meaning: "Không thể giặt / Không thể rửa được", note: "Dạng phủ định của khả năng 洗える (giặt/rửa được) từ 洗う." },
+      { id: 65, part: 2, word: "毛布", reading: "もうふ", romaji: "mōfu", meaning: "Chăn len / Chăn bông / Mền", note: "毛 (lông/len) + 布 (vải)." },
+      { id: 66, part: 2, word: "簡単", reading: "かんたん", romaji: "kantan", meaning: "Đơn giản / Dễ dàng", note: "Tính từ đuôi な." },
+      { id: 67, part: 2, word: "洗濯物", reading: "せんたくもの", romaji: "sentakumono", meaning: "Đồ giặt / Quần áo cần giặt hoặc vừa giặt", note: "洗濯 (せんたく: giặt giũ) + 物 (もの: đồ vật)." },
+      { id: 68, part: 2, word: "入れる", reading: "いれる", romaji: "ireru", meaning: "Bỏ vào / Cho vào / Pha (trà, cà phê)", note: "Tha động từ nhóm 2 (ru-verb), cặp với 入る (はいる)." },
+      { id: 69, part: 2, word: "選ぶ", reading: "えらぶ", romaji: "erabu", meaning: "Chọn / Lựa chọn", note: "Động từ nhóm 1 (u-verb)." },
+      { id: 70, part: 2, word: "内容", reading: "ないよう", romaji: "naiyō", meaning: "Nội dung", note: "内 (bên trong) + 容 (chứa đựng)." },
+      { id: 71, part: 2, word: "料金", reading: "りょうきん", romaji: "ryōkin", meaning: "Phí / Cước phí / Giá dịch vụ", note: "Dùng cho tiền vé, phí dịch vụ, phí sử dụng máy..." },
+      { id: 72, part: 2, word: "洗濯", reading: "せんたく", romaji: "sentaku", meaning: "Giặt giũ / Việc giặt đồ", note: "Danh từ / động từ 洗濯する (giặt quần áo)." },
+      { id: 73, part: 2, word: "乾燥全部", reading: "かんそうぜんぶ", romaji: "kansō zenbu", meaning: "Sấy khô toàn bộ", note: "乾燥 (かんそう: sấy khô) + 全部 (ぜんぶ: toàn bộ)." },
+      { id: 74, part: 2, word: "洗う", reading: "あらう", romaji: "arau", meaning: "Giặt / Rửa", note: "Động từ nhóm 1 (u-verb), chia thể て là 洗って (あらって)." },
+      { id: 75, part: 2, word: "お買い物ポイント・カード", reading: "おかいものポイント・カード", romaji: "okaimono pointo kādo", meaning: "Thẻ tích điểm mua sắm", note: "お買い物 (mua sắm) + ポイント・カード (point card)." },
+      { id: 76, part: 2, word: "店員", reading: "てんいん", romaji: "ten'in", meaning: "Nhân viên cửa hàng / Nhân viên bán hàng", note: "店 (てん: cửa hàng) + 員 (いん: nhân viên)." },
+      { id: 77, part: 2, word: "お見せください", reading: "おみせください", romaji: "omise kudasai", meaning: "Xin hãy cho xem / Vui lòng cho xem", note: "Dạng kính ngữ lịch sự của 見せる (みせる: cho xem)." },
+      { id: 78, part: 2, word: "別に", reading: "べつに", romaji: "betsuni", meaning: "Không hẳn / Cũng không có gì đặc biệt", note: "Thường đi kèm thể phủ định: 別に〜ない." },
+      { id: 79, part: 2, word: "以内", reading: "いない", romaji: "inai", meaning: "Trong vòng / Không quá (một giới hạn)", note: "Ví dụ: 30分以内 (trong vòng 30 phút)." },
+      { id: 80, part: 2, word: "牛乳", reading: "ぎゅうにゅう", romaji: "gyūnyū", meaning: "Sữa bò / Sữa tươi", note: "牛 (ぎゅう: bò) + 乳 (にゅう: sữa)." },
+      { id: 81, part: 2, word: "カレーパン", reading: "カレーパン", romaji: "karē pan", meaning: "Bánh mì cà ri", note: "カレー (cà ri) + パン (bánh mì) — món phổ biến ở tiệm bánh/siêu thị Nhật." },
+      { id: 82, part: 2, word: "雑誌", reading: "ざっし", romaji: "zasshi", meaning: "Tạp chí", note: "Danh từ chỉ tạp chí định kỳ." },
+      { id: 83, part: 2, word: "合計", reading: "ごうけい", romaji: "gōkei", meaning: "Tổng cộng / Tổng số", note: "合 (gộp lại) + 計 (tính)." },
+      { id: 84, part: 2, word: "ご来店", reading: "ごらいてん", romaji: "goraiten", meaning: "Quý khách đến cửa hàng / Việc đến cửa hàng", note: "Cách nói trang trọng khi khách ghé thăm cửa hàng." },
+      { id: 85, part: 2, word: "何点", reading: "なんてん", romaji: "nanten", meaning: "Mấy món / Bao nhiêu mục / Mấy điểm", note: "点 (てん) là lượng từ đếm món hàng, mục hoặc điểm số." },
+      { id: 86, part: 2, word: "質問", reading: "しつもん", romaji: "shitsumon", meaning: "Câu hỏi / Sự chất vấn, hỏi đáp", note: "Danh từ / động từ 質問する (đặt câu hỏi)." },
+      { id: 87, part: 2, word: "話", reading: "はなし", romaji: "hanashi", meaning: "Câu chuyện / Cuộc trò chuyện / Lời nói", note: "Danh từ bắt nguồn từ động từ 話す (はなす)." },
+      { id: 88, part: 2, word: "一番", reading: "いちばん", romaji: "ichiban", meaning: "Nhất / Số một / Đứng đầu", note: "Thường dùng để tạo so sánh nhất: 一番〜 (〜nhất)." },
+      { id: 89, part: 2, word: "交通機関", reading: "こうつうきかん", romaji: "kōtsū kikan", meaning: "Phương tiện giao thông / Hệ thống giao thông", note: "交通 (giao thông) + 機関 (cơ quan/phương tiện)." },
+      { id: 90, part: 2, word: "火曜日", reading: "かようび", romaji: "kayōbi", meaning: "Thứ Ba", note: "火 (hỏa/lửa) + 曜日 (ngày trong tuần)." },
+      { id: 91, part: 2, word: "金曜日", reading: "きんようび", romaji: "kin'yōbi", meaning: "Thứ Sáu", note: "金 (kim/vàng) + 曜日 (ngày trong tuần)." },
+      { id: 92, part: 2, word: "探す", reading: "さがす", romaji: "sagasu", meaning: "Tìm kiếm / Tìm", note: "Động từ nhóm 1 (u-verb), ví dụ: 鍵を探す (tìm chìa khóa)." },
+      { id: 93, part: 2, word: "係の人", reading: "かかりのひと", romaji: "kakari no hito", meaning: "Nhân viên phụ trách / Người phụ trách", note: "係 (かかり: người phụ trách) + の + 人 (ひと: người)." },
+      { id: 94, part: 2, word: "言う", reading: "いう", romaji: "iu", meaning: "Nói / Bảo rằng", note: "Động từ nhóm 1 (u-verb), phát âm /iu/ nhưng chia thể て là 言って (いって)." },
+      { id: 95, part: 2, word: "図書館", reading: "としょかん", romaji: "toshokan", meaning: "Thư viện", note: "図書 (đồ thư/sách) + 館 (quán/tòa nhà)." },
+      { id: 96, part: 2, word: "本屋", reading: "ほんや", romaji: "hon'ya", meaning: "Hiệu sách / Cửa hàng sách", note: "本 (ほん: sách) + 屋 (や: cửa hàng)." }
+    ];
+
+    // Trạng thái ứng dụng
+    const state = {
+      selectedPart: 'part1',     // 'part1' | 'part2' | 'all'
+      selectedFilter: 'all',      // 'all' | 'reading' | 'meaning'
+      questions: [],
+      currentIndex: 0,
+      answers: {},                // questionId -> { selectedIndex, isCorrect }
+      hintVisible: false,
+      isRetryWrongMode: false
+    };
+
+    /**
+     * Hàm xáo trộn mảng theo thuật toán Fisher-Yates
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Lấy danh sách từ theo phạm vi phần đã chọn
+     */
+    function getVocabByPart(part) {
+      if (part === 'part1') return VOCABULARY_96.filter(item => item.part === 1);
+      if (part === 'part2') return VOCABULARY_96.filter(item => item.part === 2);
+      return [...VOCABULARY_96];
+    }
+
+    /**
+     * Tạo danh sách câu hỏi trắc nghiệm từ danh sách từ vựng và chế độ lọc
+     */
+    function buildQuestions(vocabList, filterMode, shuffleQuestions, shuffleChoices) {
+      const poolAllVocab = VOCABULARY_96;
+      const generated = [];
+
+      vocabList.forEach(item => {
+        if (filterMode === 'all' || filterMode === 'reading') {
+          const distractors = shuffleArray(
+            poolAllVocab.filter(v => v.id !== item.id && v.reading !== item.reading)
+          )
+            .slice(0, 3)
+            .map(v => v.reading);
+
+          const rawChoices = [
+            { text: item.reading, isCorrect: true },
+            ...distractors.map(text => ({ text, isCorrect: false }))
+          ];
+
+          const choices = shuffleChoices ? shuffleArray(rawChoices) : rawChoices;
+
+          generated.push({
+            uid: `q-reading-${item.id}`,
+            vocabId: item.id,
+            part: item.part,
+            type: 'reading',
+            word: item.word,
+            reading: item.reading,
+            romaji: item.romaji,
+            meaning: item.meaning,
+            note: item.note,
+            choices,
+            hint: `Romaji tham khảo: ${item.romaji} • Độ dài: ${item.reading.length} ký tự.`
+          });
+        }
+
+        if (filterMode === 'all' || filterMode === 'meaning') {
+          const distractors = shuffleArray(
+            poolAllVocab.filter(v => v.id !== item.id && v.meaning !== item.meaning)
+          )
+            .slice(0, 3)
+            .map(v => v.meaning);
+
+          const rawChoices = [
+            { text: item.meaning, isCorrect: true },
+            ...distractors.map(text => ({ text, isCorrect: false }))
+          ];
+
+          const choices = shuffleChoices ? shuffleArray(rawChoices) : rawChoices;
+
+          generated.push({
+            uid: `q-meaning-${item.id}`,
+            vocabId: item.id,
+            part: item.part,
+            type: 'meaning',
+            word: item.word,
+            reading: item.reading,
+            romaji: item.romaji,
+            meaning: item.meaning,
+            note: item.note,
+            choices,
+            hint: `Cách đọc: ${item.reading} (${item.romaji}).`
+          });
+        }
+      });
+
+      return shuffleQuestions ? shuffleArray(generated) : generated;
+    }
+
+    /**
+     * Chọn phạm vi phần trên màn hình thiết lập
+     */
+    function selectPart(part) {
+      state.selectedPart = part;
+      document.querySelectorAll('.part-card').forEach(card => {
+        const active = card.dataset.part === part;
+        card.className = active
+          ? 'part-card text-left p-4 rounded-2xl border-2 border-rose-600 bg-rose-50/70 dark:bg-rose-950/35 transition cursor-pointer'
+          : 'part-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition cursor-pointer';
+      });
+      updateSetupCounts();
+    }
+
+    /**
+     * Chọn chế độ lọc loại câu hỏi
+     */
+    function selectFilter(filter) {
+      state.selectedFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn px-4 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/45 text-indigo-900 dark:text-indigo-200 font-semibold text-sm flex items-center justify-between transition cursor-pointer'
+          : 'filter-btn px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-semibold text-sm flex items-center justify-between hover:border-indigo-300 transition cursor-pointer';
+      });
+      updateSetupCounts();
+    }
+
+    /**
+     * Cập nhật số lượng câu hỏi dự kiến theo phần và chế độ lọc
+     */
+    function updateSetupCounts() {
+      const vocabCount = getVocabByPart(state.selectedPart).length;
+      const allQ = vocabCount * 2;
+      const singleQ = vocabCount;
+
+      document.getElementById('count-filter-all').textContent = allQ;
+      document.getElementById('count-filter-reading').textContent = singleQ;
+      document.getElementById('count-filter-meaning').textContent = singleQ;
+
+      const currentCount = state.selectedFilter === 'all' ? allQ : singleQ;
+      document.getElementById('preview-question-count').textContent = currentCount;
+    }
+
+    /**
+     * Hiển thị thông báo trên màn hình thiết lập (không dùng alert)
+     */
+    function showSetupMessage(msg, type = 'error') {
+      const box = document.getElementById('setup-message');
+      box.classList.remove('hidden');
+      box.className =
+        type === 'error'
+          ? 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800'
+          : 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800';
+      box.textContent = msg;
+    }
+
+    function hideSetupMessage() {
+      const box = document.getElementById('setup-message');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    /**
+     * Bắt đầu bài kiểm tra mới
+     */
+    function startQuiz() {
+      hideSetupMessage();
+      const shuffleQ = document.getElementById('opt-shuffle-questions').checked;
+      const shuffleC = document.getElementById('opt-shuffle-choices').checked;
+      const vocabList = getVocabByPart(state.selectedPart);
+      const questions = buildQuestions(vocabList, state.selectedFilter, shuffleQ, shuffleC);
+
+      if (!questions.length) {
+        showSetupMessage('Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.');
+        return;
+      }
+
+      state.questions = questions;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.hintVisible = false;
+      state.isRetryWrongMode = false;
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    /**
+     * Làm lại bài kiểm tra hiện tại với cài đặt đang chọn
+     */
+    function restartCurrentQuiz() {
+      startQuiz();
+    }
+
+    /**
+     * Chế độ ôn lại các câu đã trả lời sai hoặc bỏ qua
+     */
+    function retryWrongQuestions() {
+      const shuffleC = document.getElementById('opt-shuffle-choices').checked;
+      const wrongQuestions = state.questions
+        .filter(q => !state.answers[q.uid] || !state.answers[q.uid].isCorrect)
+        .map(q => ({
+          ...q,
+          choices: shuffleC ? shuffleArray(q.choices) : q.choices
+        }));
+
+      if (!wrongQuestions.length) {
+        return;
+      }
+
+      state.questions = shuffleArray(wrongQuestions);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.hintVisible = false;
+      state.isRetryWrongMode = true;
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    /**
+     * Chuyển đổi giữa 3 màn hình: 'setup' | 'quiz' | 'summary'
+     */
+    function switchView(viewName) {
+      document.getElementById('setup-view').classList.toggle('hidden', viewName !== 'setup');
+      document.getElementById('quiz-view').classList.toggle('hidden', viewName !== 'quiz');
+      document.getElementById('summary-view').classList.toggle('hidden', viewName !== 'summary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSetup() {
+      switchView('setup');
+    }
+
+    /**
+     * Hiển thị câu hỏi hiện tại
+     */
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const existingAnswer = state.answers[q.uid];
+
+      // Nhãn phần & chế độ
+      let partLabel = state.selectedPart === 'part1' ? 'Phần 1 (48 từ đầu)' : state.selectedPart === 'part2' ? 'Phần 2 (48 từ sau)' : 'Tổng hợp (96 từ)';
+      if (state.isRetryWrongMode) {
+        partLabel = 'Ôn tập câu sai';
+      } else if (q.part === 1 && state.selectedPart === 'all') {
+        partLabel += ' • Từ Phần 1';
+      } else if (q.part === 2 && state.selectedPart === 'all') {
+        partLabel += ' • Từ Phần 2';
+      }
+
+      const modeLabel =
+        state.selectedFilter === 'all'
+          ? 'Tất cả câu hỏi'
+          : state.selectedFilter === 'reading'
+          ? 'Cách đọc Hiragana'
+          : 'Nghĩa tiếng Việt';
+
+      document.getElementById('badge-part').textContent = partLabel;
+      document.getElementById('badge-mode').textContent = modeLabel;
+      document.getElementById('badge-question-index').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+
+      // Đếm đúng/sai trực tiếp
+      let correctCount = 0;
+      let wrongCount = 0;
+      Object.values(state.answers).forEach(ans => {
+        if (ans.isCorrect) correctCount++;
+        else wrongCount++;
+      });
+      document.getElementById('live-correct').textContent = correctCount;
+      document.getElementById('live-wrong').textContent = wrongCount;
+
+      // Thanh tiến độ (theo số câu đã trả lời)
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      // Nội dung câu hỏi
+      const isReading = q.type === 'reading';
+      document.getElementById('question-type-label').textContent = isReading
+        ? 'Cách đọc Hiragana'
+        : 'Nghĩa tiếng Việt';
+      document.getElementById('question-type-label').className = isReading
+        ? 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300'
+        : 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300';
+
+      document.getElementById('question-word').textContent = q.word;
+      document.getElementById('question-prompt').textContent = isReading
+        ? 'Chọn cách đọc Hiragana đúng cho từ vựng trên:'
+        : 'Chọn nghĩa tiếng Việt đúng cho từ vựng trên:';
+
+      // Reset gợi ý
+      state.hintVisible = false;
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('hint-text').textContent = q.hint;
+
+      // Render 4 lựa chọn A, B, C, D
+      const labels = ['A', 'B', 'C', 'D'];
+      const choicesContainer = document.getElementById('choices-container');
+      choicesContainer.innerHTML = '';
+
+      q.choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = Boolean(existingAnswer);
+
+        let btnClass =
+          'w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 transition ';
+
+        if (!existingAnswer) {
+          btnClass +=
+            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-rose-400 dark:hover:border-rose-500 hover:bg-rose-50/40 dark:hover:bg-slate-800 cursor-pointer';
+        } else {
+          const isSelected = existingAnswer.selectedIndex === idx;
+          if (choice.isCorrect) {
+            btnClass +=
+              'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 cursor-default';
+          } else if (isSelected && !choice.isCorrect) {
+            btnClass +=
+              'border-rose-500 bg-rose-50 dark:bg-rose-950/45 text-rose-950 dark:text-rose-100 cursor-default';
+          } else {
+            btnClass +=
+              'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 opacity-60 cursor-default';
+          }
+        }
+
+        btn.className = btnClass;
+        btn.onclick = () => handleSelectChoice(idx);
+
+        const badge = document.createElement('span');
+        badge.className =
+          'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ' +
+          (existingAnswer && choice.isCorrect
+            ? 'bg-emerald-600 text-white'
+            : existingAnswer && existingAnswer.selectedIndex === idx && !choice.isCorrect
+            ? 'bg-rose-600 text-white'
+            : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200');
+        badge.textContent = labels[idx];
+
+        const textSpan = document.createElement('span');
+        textSpan.className =
+          (isReading ? 'jp-display text-base sm:text-lg font-bold ' : 'text-sm sm:text-base font-semibold ') +
+          'leading-snug';
+        textSpan.textContent = choice.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+        choicesContainer.appendChild(btn);
+      });
+
+      // Phản hồi giải thích nếu đã chọn đáp án
+      renderFeedback(q, existingAnswer);
+
+      // Nút trước / tiếp theo
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.textContent = state.currentIndex === total - 1 ? 'Xem tổng kết ✓' : 'Câu tiếp theo →';
+    }
+
+    /**
+     * Xử lý khi người dùng chọn 1 đáp án
+     */
+    function handleSelectChoice(choiceIndex) {
+      const q = state.questions[state.currentIndex];
+      if (state.answers[q.uid]) return;
+
+      const selectedChoice = q.choices[choiceIndex];
+      state.answers[q.uid] = {
+        selectedIndex: choiceIndex,
+        isCorrect: Boolean(selectedChoice.isCorrect)
+      };
+
+      renderQuestion();
+    }
+
+    /**
+     * Hiển thị khung phản hồi và giải thích
+     */
+    function renderFeedback(q, answerObj) {
+      const box = document.getElementById('feedback-box');
+      if (!answerObj) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const correctChoice = q.choices.find(c => c.isCorrect);
+      box.classList.remove('hidden');
+
+      if (answerObj.isCorrect) {
+        box.className =
+          'mt-6 p-4 sm:p-5 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/35 animate-fade-up';
+        document.getElementById('feedback-icon').textContent = '✅';
+        document.getElementById('feedback-title').className =
+          'font-bold text-base text-emerald-800 dark:text-emerald-300';
+        document.getElementById('feedback-title').textContent = 'Chính xác!';
+        document.getElementById('feedback-detail').textContent =
+          `Đáp án đúng là "${correctChoice.text}".`;
+      } else {
+        box.className =
+          'mt-6 p-4 sm:p-5 rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/35 animate-fade-up';
+        document.getElementById('feedback-icon').textContent = '❌';
+        document.getElementById('feedback-title').className =
+          'font-bold text-base text-rose-800 dark:text-rose-300';
+        document.getElementById('feedback-title').textContent = 'Chưa chính xác';
+        document.getElementById('feedback-detail').textContent =
+          `Bạn chọn "${q.choices[answerObj.selectedIndex].text}". Đáp án đúng là "${correctChoice.text}".`;
+      }
+
+      document.getElementById('feedback-vocab-info').textContent =
+        `Từ vựng: ${q.word} [${q.reading} / ${q.romaji}] — Nghĩa: ${q.meaning}. ${q.note}`;
+    }
+
+    /**
+     * Bật/tắt gợi ý câu hỏi hiện tại
+     */
+    function toggleHint() {
+      state.hintVisible = !state.hintVisible;
+      document.getElementById('hint-box').classList.toggle('hidden', !state.hintVisible);
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        renderSummary();
+      }
+    }
+
+    /**
+     * Hiển thị màn hình tổng kết cuối bài
+     */
+    function renderSummary() {
+      const total = state.questions.length;
+      let correct = 0;
+      let wrongOrSkipped = 0;
+
+      state.questions.forEach(q => {
+        const ans = state.answers[q.uid];
+        if (ans && ans.isCorrect) correct++;
+        else wrongOrSkipped++;
+      });
+
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const scoreOutOf10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+
+      document.getElementById('sum-score').textContent = `${scoreOutOf10}/10`;
+      document.getElementById('sum-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('sum-correct').textContent = correct;
+      document.getElementById('sum-wrong').textContent = wrongOrSkipped;
+      document.getElementById('wrong-count-btn').textContent = wrongOrSkipped;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      retryBtn.classList.toggle('hidden', wrongOrSkipped === 0);
+
+      document.getElementById('summary-subtitle').textContent =
+        `Bạn đã hoàn thành ${total} câu hỏi với ${correct} câu đúng và ${wrongOrSkipped} câu sai hoặc bỏ qua.`;
+
+      const badge = document.getElementById('summary-badge');
+      if (accuracy >= 90) {
+        badge.textContent = 'Xuất sắc! Rất vững từ vựng';
+        badge.className =
+          'inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 mb-3';
+      } else if (accuracy >= 70) {
+        badge.textContent = 'Khá tốt! Tiếp tục phát huy';
+        badge.className =
+          'inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300 mb-3';
+      } else {
+        badge.textContent = 'Cần ôn thêm các từ chưa chuẩn';
+        badge.className =
+          'inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 mb-3';
+      }
+
+      // Danh sách chi tiết từng câu
+      const listEl = document.getElementById('summary-list');
+      listEl.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const ans = state.answers[q.uid];
+        const isCorrect = Boolean(ans && ans.isCorrect);
+        const correctChoice = q.choices.find(c => c.isCorrect);
+        const userChoiceText = ans ? q.choices[ans.selectedIndex].text : 'Chưa trả lời';
+
+        const row = document.createElement('div');
+        row.className =
+          'p-4 rounded-xl border ' +
+          (isCorrect
+            ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20'
+            : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20');
+
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                Câu ${idx + 1}
+              </span>
+              <span class="jp-display text-lg font-bold text-slate-900 dark:text-white">${q.word}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                (${q.type === 'reading' ? 'Cách đọc Hiragana' : 'Nghĩa tiếng Việt'})
+              </span>
+            </div>
+            <span class="text-xs font-bold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+              ${isCorrect ? '✓ Đúng' : '✕ Sai / Bỏ qua'}
+            </span>
+          </div>
+          <div class="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-0.5">
+            <div>Đáp án đúng: <strong class="text-emerald-700 dark:text-emerald-300">${correctChoice.text}</strong></div>
+            ${!isCorrect ? `<div>Lựa chọn của bạn: <span class="text-rose-700 dark:text-rose-300">${userChoiceText}</span></div>` : ''}
+            <div class="text-xs text-slate-500 dark:text-slate-400 pt-0.5 jp-display">
+              ${q.reading} (${q.romaji}) — ${q.meaning}
+            </div>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      switchView('summary');
+    }
+
+    /**
+     * Render danh sách 96 từ vựng để tra cứu nhanh trên màn hình chính
+     */
+    function renderVocabDirectory(scope = 'all') {
+      const container = document.getElementById('vocab-directory');
+      container.innerHTML = '';
+
+      const list =
+        scope === 'part1'
+          ? VOCABULARY_96.filter(v => v.part === 1)
+          : scope === 'part2'
+          ? VOCABULARY_96.filter(v => v.part === 2)
+          : VOCABULARY_96;
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className =
+          'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition select-none cursor-pointer';
+        card.title = 'Bấm để hiện/ẩn Hiragana và nghĩa';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-0.5">
+            <span>#${item.id}</span>
+            <span>P${item.part}</span>
+          </div>
+          <div class="jp-display text-base font-bold text-slate-900 dark:text-white truncate">${item.word}</div>
+          <div class="vocab-reveal hidden mt-1.5 pt-1.5 border-t border-slate-200 dark:border-slate-700 text-xs space-y-0.5">
+            <div class="jp-display font-semibold text-rose-600 dark:text-rose-400">${item.reading}</div>
+            <div class="text-slate-600 dark:text-slate-300 leading-tight">${item.meaning}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          const reveal = card.querySelector('.vocab-reveal');
+          reveal.classList.toggle('hidden');
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Giao diện Sáng / Tối
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      try {
+        localStorage.setItem('jp_quiz_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem('jp_quiz_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('theme-icon').textContent = '☀️';
+        }
+      } catch (e) {}
+    }
+
+    // Khởi tạo ứng dụng khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateSetupCounts();
+      renderVocabDirectory('all');
+    });
+  </script>
+</body>
+</html>
