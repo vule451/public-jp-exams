@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm Từ vựng Hán tự Tiếng Nhật (57 Từ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Inter', 'sans-serif'],
+            jpSerif: ['Noto Serif JP', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    .jp-display {
+      font-family: 'Noto Sans JP', 'Noto Serif JP', sans-serif;
+      font-feature-settings: "palt";
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0 jp-display">
+          漢
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Trắc nghiệm Từ vựng Hán tự Tiếng Nhật
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+            57 từ vựng chia làm 2 phần • Cách đọc Hiragana &amp; Nghĩa tiếng Việt
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-home"
+          type="button"
+          onclick="goToSetup()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          title="Quay lại màn hình chọn bài"
+        >
+          Chọn bài
+        </button>
+        <button
+          id="btn-theme"
+          type="button"
+          onclick="toggleTheme()"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+          title="Chuyển đổi giao diện sáng/tối"
+        >
+          <span id="theme-icon" class="text-base leading-none">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <section id="setup-view" class="space-y-6 animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 mb-2">
+              Bộ dữ liệu 57 từ chia làm 2 phần
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              Thiết lập bài trắc nghiệm
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Mỗi từ vựng tạo thành 2 câu hỏi (1 câu cách đọc Hiragana + 1 câu nghĩa tiếng Việt), tổng cộng 114 câu hỏi trên 57 từ.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/70 px-4 py-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70 shrink-0">
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tổng từ vựng</div>
+              <div class="text-lg font-extrabold text-rose-600 dark:text-rose-400">57 từ</div>
+            </div>
+            <div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Phân chia</div>
+              <div class="text-sm font-semibold text-slate-700 dark:text-slate-200">29 + 28 từ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">
+            1. Chọn phần từ vựng (chia làm 2 phần)
+          </label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="part-selector">
+            <button
+              type="button"
+              data-part="part1"
+              onclick="selectPart('part1')"
+              class="part-card text-left p-4 rounded-2xl border-2 border-rose-600 bg-rose-50/60 dark:bg-rose-950/30 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Phần 1 (29 từ đầu)</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-600 text-white">Từ 1 – 29</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Từ 容器 đến 絵 (58 câu hỏi đọc &amp; nghĩa).
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-part="part2"
+              onclick="selectPart('part2')"
+              class="part-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Phần 2 (28 từ sau)</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Từ 30 – 57</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Từ お祝い đến 給水車 (56 câu hỏi đọc &amp; nghĩa).
+              </p>
+            </button>
+
+            <button
+              type="button"
+              data-part="all"
+              onclick="selectPart('all')"
+              class="part-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-900 dark:text-white">Tổng hợp cả 2 phần</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">57 từ</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Ôn luyện toàn bộ 57 từ (114 câu hỏi).
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-3">
+            2. Chế độ lọc câu hỏi
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="filter-selector">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="selectFilter('all')"
+              class="filter-btn px-4 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 font-semibold text-sm flex items-center justify-between transition cursor-pointer"
+            >
+              <span>Tất cả câu hỏi</span>
+              <span id="count-filter-all" class="text-xs px-2 py-0.5 rounded-full bg-indigo-600 text-white">58</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="reading"
+              onclick="selectFilter('reading')"
+              class="filter-btn px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-semibold text-sm flex items-center justify-between hover:border-indigo-300 transition cursor-pointer"
+            >
+              <span>Cách đọc Hiragana</span>
+              <span id="count-filter-reading" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">29</span>
+            </button>
+
+            <button
+              type="button"
+              data-filter="meaning"
+              onclick="selectFilter('meaning')"
+              class="filter-btn px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-semibold text-sm flex items-center justify-between hover:border-indigo-300 transition cursor-pointer"
+            >
+              <span>Nghĩa tiếng Việt</span>
+              <span id="count-filter-meaning" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">29</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Xáo trộn thứ tự câu hỏi</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Đảo ngẫu nhiên các câu hỏi mỗi lần làm bài</div>
+            </div>
+            <input
+              id="opt-shuffle-questions"
+              type="checkbox"
+              checked
+              class="w-5 h-5 accent-rose-600 rounded cursor-pointer"
+            />
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Xáo trộn 4 đáp án A/B/C/D</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Đổi vị trí đáp án đúng để tránh học vẹt vị trí</div>
+            </div>
+            <input
+              id="opt-shuffle-choices"
+              type="checkbox"
+              checked
+              class="w-5 h-5 accent-rose-600 rounded cursor-pointer"
+            />
+          </label>
+        </div>
+
+        <div id="setup-message" class="hidden mt-4 p-3.5 rounded-xl text-sm font-medium"></div>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-100 dark:border-slate-800">
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Sẽ tạo <strong id="preview-question-count" class="text-rose-600 dark:text-rose-400">58</strong> câu hỏi trắc nghiệm (4 lựa chọn / câu).
+          </div>
+          <button
+            type="button"
+            onclick="startQuiz()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-rose-600/20 transition cursor-pointer"
+          >
+            Bắt đầu làm bài →
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Danh sách 57 từ vựng chia làm 2 phần</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm vào từng thẻ từ để xem nhanh Hiragana và nghĩa tiếng Việt</p>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button
+              type="button"
+              onclick="renderVocabDirectory('all')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium cursor-pointer"
+            >
+              Tất cả (57)
+            </button>
+            <button
+              type="button"
+              onclick="renderVocabDirectory('part1')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium cursor-pointer"
+            >
+              Phần 1 (1–29)
+            </button>
+            <button
+              type="button"
+              onclick="renderVocabDirectory('part2')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium cursor-pointer"
+            >
+              Phần 2 (30–57)
+            </button>
+          </div>
+        </div>
+        <div id="vocab-directory" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+    </section>
+
+    <section id="quiz-view" class="hidden space-y-5 animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="badge-part" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
+              Phần 1 (29 từ đầu)
+            </span>
+            <span id="badge-mode" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              Tất cả câu hỏi
+            </span>
+            <span id="badge-question-index" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+              Câu 1 / 58
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-emerald-600 dark:text-emerald-400">Đúng: <strong id="live-correct">0</strong></span>
+            <span class="text-rose-600 dark:text-rose-400">Sai: <strong id="live-wrong">0</strong></span>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full bg-gradient-to-r from-rose-500 to-indigo-600 transition-all duration-300 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <span id="question-type-label" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            Cách đọc Hiragana
+          </span>
+          <button
+            id="btn-hint"
+            type="button"
+            onclick="toggleHint()"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 transition cursor-pointer"
+          >
+            💡 Gợi ý
+          </button>
+        </div>
+
+        <div class="my-4 p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-center">
+          <div id="question-word" class="jp-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-wide leading-snug">
+            容器
+          </div>
+          <p id="question-prompt" class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium">
+            Chọn cách đọc Hiragana đúng cho từ vựng trên:
+          </p>
+        </div>
+
+        <div id="hint-box" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200 animate-fade-up">
+          <span class="font-bold">Gợi ý:</span> <span id="hint-text"></span>
+        </div>
+
+        <div id="choices-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="text-xl leading-none mt-0.5"></div>
+            <div class="space-y-1 text-sm">
+              <div id="feedback-title" class="font-bold text-base"></div>
+              <p id="feedback-detail" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+              <p id="feedback-vocab-info" class="text-xs sm:text-sm pt-1 text-slate-600 dark:text-slate-400 jp-display"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button
+            id="btn-prev"
+            type="button"
+            onclick="prevQuestion()"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            ← Câu trước
+          </button>
+
+          <button
+            id="btn-next"
+            type="button"
+            onclick="nextQuestion()"
+            class="px-6 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer"
+          >
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary-view" class="hidden space-y-6 animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm text-center">
+        <div id="summary-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 mb-3">
+          Hoàn thành bài kiểm tra
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Kết quả tổng kết
+        </h2>
+        <p id="summary-subtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 my-6">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Điểm số</div>
+            <div id="sum-score" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0/10</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Tỷ lệ chính xác</div>
+            <div id="sum-accuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300">Trả lời đúng</div>
+            <div id="sum-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+            <div class="text-xs text-rose-700 dark:text-rose-300">Trả lời sai / Bỏ qua</div>
+            <div id="sum-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="btn-retry-wrong"
+            type="button"
+            onclick="retryWrongQuestions()"
+            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            🔁 Ôn lại câu sai (<span id="wrong-count-btn">0</span>)
+          </button>
+          <button
+            type="button"
+            onclick="restartCurrentQuiz()"
+            class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            Làm lại bài này
+          </button>
+          <button
+            type="button"
+            onclick="goToSetup()"
+            class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition cursor-pointer"
+          >
+            Đổi phần / Chế độ lọc
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">
+          Chi tiết đáp án từng câu
+        </h3>
+        <div id="summary-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const VOCABULARY_57 = [
+      {
+            "id": 1,
+            "part": 1,
+            "word": "容器",
+            "reading": "ようき",
+            "meaning": "đồ đựng",
+            "note": "Từ vựng số 1 thuộc Phần 1 (容器 — ようき)."
+      },
+      {
+            "id": 2,
+            "part": 1,
+            "word": "病院",
+            "reading": "びょういん",
+            "meaning": "bệnh viện",
+            "note": "Từ vựng số 2 thuộc Phần 1 (病院 — びょういん)."
+      },
+      {
+            "id": 3,
+            "part": 1,
+            "word": "伝える",
+            "reading": "つたえる",
+            "meaning": "truyền đạt",
+            "note": "Từ vựng số 3 thuộc Phần 1 (伝える — つたえる)."
+      },
+      {
+            "id": 4,
+            "part": 1,
+            "word": "伝達",
+            "reading": "でんたつ",
+            "meaning": "truyền đạt",
+            "note": "Từ vựng số 4 thuộc Phần 1 (伝達 — でんたつ)."
+      },
+      {
+            "id": 5,
+            "part": 1,
+            "word": "入場無料",
+            "reading": "にゅうじょうむりょう",
+            "meaning": "vào cửa miễn phí",
+            "note": "Từ vựng số 5 thuộc Phần 1 (入場無料 — にゅうじょうむりょう)."
+      },
+      {
+            "id": 6,
+            "part": 1,
+            "word": "バス停",
+            "reading": "バスてい",
+            "meaning": "trạm xe buýt",
+            "note": "Từ vựng số 6 thuộc Phần 1 (バス停 — バスてい)."
+      },
+      {
+            "id": 7,
+            "part": 1,
+            "word": "価格",
+            "reading": "かかく",
+            "meaning": "giá cả",
+            "note": "Từ vựng số 7 thuộc Phần 1 (価格 — かかく)."
+      },
+      {
+            "id": 8,
+            "part": 1,
+            "word": "値段",
+            "reading": "ねだん",
+            "meaning": "giá cả",
+            "note": "Từ vựng số 8 thuộc Phần 1 (値段 — ねだん)."
+      },
+      {
+            "id": 9,
+            "part": 1,
+            "word": "工事費",
+            "reading": "こうじひ",
+            "meaning": "phí thi công",
+            "note": "Từ vựng số 9 thuộc Phần 1 (工事費 — こうじひ)."
+      },
+      {
+            "id": 10,
+            "part": 1,
+            "word": "引き取る",
+            "reading": "ひきとる",
+            "meaning": "tiếp nhận / thu lại",
+            "note": "Từ vựng số 10 thuộc Phần 1 (引き取る — ひきとる)."
+      },
+      {
+            "id": 11,
+            "part": 1,
+            "word": "話し合う",
+            "reading": "はなしあう",
+            "meaning": "thảo luận",
+            "note": "Từ vựng số 11 thuộc Phần 1 (話し合う — はなしあう)."
+      },
+      {
+            "id": 12,
+            "part": 1,
+            "word": "相談",
+            "reading": "そうだん",
+            "meaning": "thảo luận",
+            "note": "Từ vựng số 12 thuộc Phần 1 (相談 — そうだん)."
+      },
+      {
+            "id": 13,
+            "part": 1,
+            "word": "飲み放題",
+            "reading": "のみほうだい",
+            "meaning": "uống thoải mái",
+            "note": "Từ vựng số 13 thuộc Phần 1 (飲み放題 — のみほうだい)."
+      },
+      {
+            "id": 14,
+            "part": 1,
+            "word": "持ち帰り",
+            "reading": "もちかえり",
+            "meaning": "mang về",
+            "note": "Từ vựng số 14 thuộc Phần 1 (持ち帰り — もちかえり)."
+      },
+      {
+            "id": 15,
+            "part": 1,
+            "word": "破る",
+            "reading": "やぶる",
+            "meaning": "xé rách",
+            "note": "Từ vựng số 15 thuộc Phần 1 (破る — やぶる)."
+      },
+      {
+            "id": 16,
+            "part": 1,
+            "word": "汚れる",
+            "reading": "よごれる",
+            "meaning": "bị dơ",
+            "note": "Từ vựng số 16 thuộc Phần 1 (汚れる — よごれる)."
+      },
+      {
+            "id": 17,
+            "part": 1,
+            "word": "切る",
+            "reading": "きる",
+            "meaning": "cắt",
+            "note": "Từ vựng số 17 thuộc Phần 1 (切る — きる)."
+      },
+      {
+            "id": 18,
+            "part": 1,
+            "word": "お湯",
+            "reading": "おゆ",
+            "meaning": "nước nóng",
+            "note": "Từ vựng số 18 thuộc Phần 1 (お湯 — おゆ)."
+      },
+      {
+            "id": 19,
+            "part": 1,
+            "word": "壊れる",
+            "reading": "こわれる",
+            "meaning": "bị hỏng",
+            "note": "Từ vựng số 19 thuộc Phần 1 (壊れる — こわれる)."
+      },
+      {
+            "id": 20,
+            "part": 1,
+            "word": "離婚",
+            "reading": "りこん",
+            "meaning": "ly hôn",
+            "note": "Từ vựng số 20 thuộc Phần 1 (離婚 — りこん)."
+      },
+      {
+            "id": 21,
+            "part": 1,
+            "word": "不便",
+            "reading": "ふべん",
+            "meaning": "bất tiện",
+            "note": "Từ vựng số 21 thuộc Phần 1 (不便 — ふべん)."
+      },
+      {
+            "id": 22,
+            "part": 1,
+            "word": "安心",
+            "reading": "あんしん",
+            "meaning": "an tâm",
+            "note": "Từ vựng số 22 thuộc Phần 1 (安心 — あんしん)."
+      },
+      {
+            "id": 23,
+            "part": 1,
+            "word": "心配",
+            "reading": "しんぱい",
+            "meaning": "lo lắng",
+            "note": "Từ vựng số 23 thuộc Phần 1 (心配 — しんぱい)."
+      },
+      {
+            "id": 24,
+            "part": 1,
+            "word": "袋",
+            "reading": "ふくろ",
+            "meaning": "túi đựng",
+            "note": "Từ vựng số 24 thuộc Phần 1 (袋 — ふくろ)."
+      },
+      {
+            "id": 25,
+            "part": 1,
+            "word": "売る",
+            "reading": "うる",
+            "meaning": "bán",
+            "note": "Từ vựng số 25 thuộc Phần 1 (売る — うる)."
+      },
+      {
+            "id": 26,
+            "part": 1,
+            "word": "飼う",
+            "reading": "かう",
+            "meaning": "nuôi",
+            "note": "Từ vựng số 26 thuộc Phần 1 (飼う — かう)."
+      },
+      {
+            "id": 27,
+            "part": 1,
+            "word": "歌う",
+            "reading": "うたう",
+            "meaning": "hát",
+            "note": "Từ vựng số 27 thuộc Phần 1 (歌う — うたう)."
+      },
+      {
+            "id": 28,
+            "part": 1,
+            "word": "作る",
+            "reading": "つくる",
+            "meaning": "sản xuất",
+            "note": "Từ vựng số 28 thuộc Phần 1 (作る — つくる)."
+      },
+      {
+            "id": 29,
+            "part": 1,
+            "word": "絵",
+            "reading": "え",
+            "meaning": "tranh",
+            "note": "Từ vựng số 29 thuộc Phần 1 (絵 — え)."
+      },
+      {
+            "id": 30,
+            "part": 2,
+            "word": "お祝い",
+            "reading": "おいわい",
+            "meaning": "chúc mừng",
+            "note": "Từ vựng số 30 thuộc Phần 2 (お祝い — おいわい)."
+      },
+      {
+            "id": 31,
+            "part": 2,
+            "word": "映画",
+            "reading": "えいが",
+            "meaning": "phim",
+            "note": "Từ vựng số 31 thuộc Phần 2 (映画 — えいが)."
+      },
+      {
+            "id": 32,
+            "part": 2,
+            "word": "薬",
+            "reading": "くすり",
+            "meaning": "thuốc",
+            "note": "Từ vựng số 32 thuộc Phần 2 (薬 — くすり)."
+      },
+      {
+            "id": 33,
+            "part": 2,
+            "word": "公園",
+            "reading": "こうえん",
+            "meaning": "công viên",
+            "note": "Từ vựng số 33 thuộc Phần 2 (公園 — こうえん)."
+      },
+      {
+            "id": 34,
+            "part": 2,
+            "word": "静か",
+            "reading": "しずか",
+            "meaning": "yên tĩnh",
+            "note": "Từ vựng số 34 thuộc Phần 2 (静か — しずか)."
+      },
+      {
+            "id": 35,
+            "part": 2,
+            "word": "買い物",
+            "reading": "かいもの",
+            "meaning": "mua sắm",
+            "note": "Từ vựng số 35 thuộc Phần 2 (買い物 — かいもの)."
+      },
+      {
+            "id": 36,
+            "part": 2,
+            "word": "直す",
+            "reading": "なおす",
+            "meaning": "sửa",
+            "note": "Từ vựng số 36 thuộc Phần 2 (直す — なおす)."
+      },
+      {
+            "id": 37,
+            "part": 2,
+            "word": "修理",
+            "reading": "しゅうり",
+            "meaning": "sửa",
+            "note": "Từ vựng số 37 thuộc Phần 2 (修理 — しゅうり)."
+      },
+      {
+            "id": 38,
+            "part": 2,
+            "word": "痛い",
+            "reading": "いたい",
+            "meaning": "đau",
+            "note": "Từ vựng số 38 thuộc Phần 2 (痛い — いたい)."
+      },
+      {
+            "id": 39,
+            "part": 2,
+            "word": "注文",
+            "reading": "ちゅうもん",
+            "meaning": "đặt món",
+            "note": "Từ vựng số 39 thuộc Phần 2 (注文 — ちゅうもん)."
+      },
+      {
+            "id": 40,
+            "part": 2,
+            "word": "郵便局",
+            "reading": "ゆうびんきょく",
+            "meaning": "bưu điện",
+            "note": "Từ vựng số 40 thuộc Phần 2 (郵便局 — ゆうびんきょく)."
+      },
+      {
+            "id": 41,
+            "part": 2,
+            "word": "道",
+            "reading": "みち",
+            "meaning": "đường đi",
+            "note": "Từ vựng số 41 thuộc Phần 2 (道 — みち)."
+      },
+      {
+            "id": 42,
+            "part": 2,
+            "word": "信号",
+            "reading": "しんごう",
+            "meaning": "đèn tín hiệu",
+            "note": "Từ vựng số 42 thuộc Phần 2 (信号 — しんごう)."
+      },
+      {
+            "id": 43,
+            "part": 2,
+            "word": "左",
+            "reading": "ひだり",
+            "meaning": "trái",
+            "note": "Từ vựng số 43 thuộc Phần 2 (左 — ひだり)."
+      },
+      {
+            "id": 44,
+            "part": 2,
+            "word": "右",
+            "reading": "みぎ",
+            "meaning": "phải",
+            "note": "Từ vựng số 44 thuộc Phần 2 (右 — みぎ)."
+      },
+      {
+            "id": 45,
+            "part": 2,
+            "word": "暖かい",
+            "reading": "あたたかい",
+            "meaning": "ấm áp",
+            "note": "Từ vựng số 45 thuộc Phần 2 (暖かい — あたたかい)."
+      },
+      {
+            "id": 46,
+            "part": 2,
+            "word": "天気",
+            "reading": "てんき",
+            "meaning": "thời tiết",
+            "note": "Từ vựng số 46 thuộc Phần 2 (天気 — てんき)."
+      },
+      {
+            "id": 47,
+            "part": 2,
+            "word": "ジャンパー",
+            "reading": "ジャンパー",
+            "meaning": "áo khoác",
+            "note": "Từ vựng số 47 thuộc Phần 2 (ジャンパー — ジャンパー)."
+      },
+      {
+            "id": 48,
+            "part": 2,
+            "word": "帽子",
+            "reading": "ぼうし",
+            "meaning": "mũ",
+            "note": "Từ vựng số 48 thuộc Phần 2 (帽子 — ぼうし)."
+      },
+      {
+            "id": 49,
+            "part": 2,
+            "word": "改札口",
+            "reading": "かいさつぐち",
+            "meaning": "cửa soát vé",
+            "note": "Từ vựng số 49 thuộc Phần 2 (改札口 — かいさつぐち)."
+      },
+      {
+            "id": 50,
+            "part": 2,
+            "word": "集中",
+            "reading": "しゅうちゅう",
+            "meaning": "tập trung",
+            "note": "Từ vựng số 50 thuộc Phần 2 (集中 — しゅうちゅう)."
+      },
+      {
+            "id": 51,
+            "part": 2,
+            "word": "台所",
+            "reading": "だいどころ",
+            "meaning": "nhà bếp",
+            "note": "Từ vựng số 51 thuộc Phần 2 (台所 — だいどころ)."
+      },
+      {
+            "id": 52,
+            "part": 2,
+            "word": "冷蔵庫",
+            "reading": "れいぞうこ",
+            "meaning": "tủ lạnh",
+            "note": "Từ vựng số 52 thuộc Phần 2 (冷蔵庫 — れいぞうこ)."
+      },
+      {
+            "id": 53,
+            "part": 2,
+            "word": "電子レンジ",
+            "reading": "でんしレンジ",
+            "meaning": "lò vi sóng",
+            "note": "Từ vựng số 53 thuộc Phần 2 (電子レンジ — でんしレンジ)."
+      },
+      {
+            "id": 54,
+            "part": 2,
+            "word": "トースター",
+            "reading": "トースター",
+            "meaning": "máy nướng bánh mì",
+            "note": "Từ vựng số 54 thuộc Phần 2 (トースター — トースター)."
+      },
+      {
+            "id": 55,
+            "part": 2,
+            "word": "自転車",
+            "reading": "じてんしゃ",
+            "meaning": "xe đạp",
+            "note": "Từ vựng số 55 thuộc Phần 2 (自転車 — じてんしゃ)."
+      },
+      {
+            "id": 56,
+            "part": 2,
+            "word": "自動車",
+            "reading": "じどうしゃ",
+            "meaning": "ô tô",
+            "note": "Từ vựng số 56 thuộc Phần 2 (自動車 — じどうしゃ)."
+      },
+      {
+            "id": 57,
+            "part": 2,
+            "word": "給水車",
+            "reading": "きゅうすいしゃ",
+            "meaning": "xe cấp nước",
+            "note": "Từ vựng số 57 thuộc Phần 2 (給水車 — きゅうすいしゃ)."
+      }
+];
+
+    const state = {
+      selectedPart: 'part1',
+      selectedFilter: 'all',
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      hintVisible: false,
+      isRetryWrongMode: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getVocabByPart(part) {
+      if (part === 'part1') return VOCABULARY_57.filter(item => item.part === 1);
+      if (part === 'part2') return VOCABULARY_57.filter(item => item.part === 2);
+      return [...VOCABULARY_57];
+    }
+
+    function buildQuestions(vocabList, filterMode, shuffleQuestions, shuffleChoices) {
+      const poolAllVocab = VOCABULARY_57;
+      const generated = [];
+
+      vocabList.forEach(item => {
+        if (filterMode === 'all' || filterMode === 'reading') {
+          const distractors = shuffleArray(
+            poolAllVocab.filter(v => v.id !== item.id && v.reading !== item.reading)
+          )
+            .slice(0, 3)
+            .map(v => v.reading);
+
+          const rawChoices = [
+            { text: item.reading, isCorrect: true },
+            ...distractors.map(text => ({ text, isCorrect: false }))
+          ];
+
+          const choices = shuffleChoices ? shuffleArray(rawChoices) : rawChoices;
+
+          generated.push({
+            uid: `q-reading-${item.id}`,
+            vocabId: item.id,
+            part: item.part,
+            type: 'reading',
+            word: item.word,
+            reading: item.reading,
+            meaning: item.meaning,
+            note: item.note,
+            choices,
+            hint: `Độ dài cách đọc: ${item.reading.length} ký tự • Thuộc Phần ${item.part}.`
+          });
+        }
+
+        if (filterMode === 'all' || filterMode === 'meaning') {
+          const distractors = shuffleArray(
+            poolAllVocab.filter(v => v.id !== item.id && v.meaning !== item.meaning)
+          )
+            .slice(0, 3)
+            .map(v => v.meaning);
+
+          const rawChoices = [
+            { text: item.meaning, isCorrect: true },
+            ...distractors.map(text => ({ text, isCorrect: false }))
+          ];
+
+          const choices = shuffleChoices ? shuffleArray(rawChoices) : rawChoices;
+
+          generated.push({
+            uid: `q-meaning-${item.id}`,
+            vocabId: item.id,
+            part: item.part,
+            type: 'meaning',
+            word: item.word,
+            reading: item.reading,
+            meaning: item.meaning,
+            note: item.note,
+            choices,
+            hint: `Cách đọc: ${item.reading}.`
+          });
+        }
+      });
+
+      return shuffleQuestions ? shuffleArray(generated) : generated;
+    }
+
+    function selectPart(part) {
+      state.selectedPart = part;
+      document.querySelectorAll('.part-card').forEach(card => {
+        const active = card.dataset.part === part;
+        card.className = active
+          ? 'part-card text-left p-4 rounded-2xl border-2 border-rose-600 bg-rose-50/70 dark:bg-rose-950/35 transition cursor-pointer'
+          : 'part-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition cursor-pointer';
+      });
+      updateSetupCounts();
+    }
+
+    function selectFilter(filter) {
+      state.selectedFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn px-4 py-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 dark:bg-indigo-950/45 text-indigo-900 dark:text-indigo-200 font-semibold text-sm flex items-center justify-between transition cursor-pointer'
+          : 'filter-btn px-4 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 font-semibold text-sm flex items-center justify-between hover:border-indigo-300 transition cursor-pointer';
+      });
+      updateSetupCounts();
+    }
+
+    function updateSetupCounts() {
+      const vocabCount = getVocabByPart(state.selectedPart).length;
+      const allQ = vocabCount * 2;
+      const singleQ = vocabCount;
+
+      document.getElementById('count-filter-all').textContent = allQ;
+      document.getElementById('count-filter-reading').textContent = singleQ;
+      document.getElementById('count-filter-meaning').textContent = singleQ;
+
+      const currentCount = state.selectedFilter === 'all' ? allQ : singleQ;
+      document.getElementById('preview-question-count').textContent = currentCount;
+    }
+
+    function showSetupMessage(msg, type = 'error') {
+      const box = document.getElementById('setup-message');
+      box.classList.remove('hidden');
+      box.className =
+        type === 'error'
+          ? 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800'
+          : 'mt-4 p-3.5 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800';
+      box.textContent = msg;
+    }
+
+    function hideSetupMessage() {
+      const box = document.getElementById('setup-message');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    function startQuiz() {
+      hideSetupMessage();
+      const shuffleQ = document.getElementById('opt-shuffle-questions').checked;
+      const shuffleC = document.getElementById('opt-shuffle-choices').checked;
+      const vocabList = getVocabByPart(state.selectedPart);
+      const questions = buildQuestions(vocabList, state.selectedFilter, shuffleQ, shuffleC);
+
+      if (!questions.length) {
+        showSetupMessage('Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.');
+        return;
+      }
+
+      state.questions = questions;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.hintVisible = false;
+      state.isRetryWrongMode = false;
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function restartCurrentQuiz() {
+      startQuiz();
+    }
+
+    function retryWrongQuestions() {
+      const shuffleC = document.getElementById('opt-shuffle-choices').checked;
+      const wrongQuestions = state.questions
+        .filter(q => !state.answers[q.uid] || !state.answers[q.uid].isCorrect)
+        .map(q => ({
+          ...q,
+          choices: shuffleC ? shuffleArray(q.choices) : q.choices
+        }));
+
+      if (!wrongQuestions.length) {
+        return;
+      }
+
+      state.questions = shuffleArray(wrongQuestions);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.hintVisible = false;
+      state.isRetryWrongMode = true;
+
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function switchView(viewName) {
+      document.getElementById('setup-view').classList.toggle('hidden', viewName !== 'setup');
+      document.getElementById('quiz-view').classList.toggle('hidden', viewName !== 'quiz');
+      document.getElementById('summary-view').classList.toggle('hidden', viewName !== 'summary');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSetup() {
+      switchView('setup');
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const existingAnswer = state.answers[q.uid];
+
+      let partLabel = state.selectedPart === 'part1' ? 'Phần 1 (29 từ đầu)' : state.selectedPart === 'part2' ? 'Phần 2 (28 từ sau)' : 'Tổng hợp (57 từ)';
+      if (state.isRetryWrongMode) {
+        partLabel = 'Ôn tập câu sai';
+      } else if (q.part === 1 && state.selectedPart === 'all') {
+        partLabel += ' • Từ Phần 1';
+      } else if (q.part === 2 && state.selectedPart === 'all') {
+        partLabel += ' • Từ Phần 2';
+      }
+
+      const modeLabel =
+        state.selectedFilter === 'all'
+          ? 'Tất cả câu hỏi'
+          : state.selectedFilter === 'reading'
+          ? 'Cách đọc Hiragana'
+          : 'Nghĩa tiếng Việt';
+
+      document.getElementById('badge-part').textContent = partLabel;
+      document.getElementById('badge-mode').textContent = modeLabel;
+      document.getElementById('badge-question-index').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      Object.values(state.answers).forEach(ans => {
+        if (ans.isCorrect) correctCount++;
+        else wrongCount++;
+      });
+      document.getElementById('live-correct').textContent = correctCount;
+      document.getElementById('live-wrong').textContent = wrongCount;
+
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const isReading = q.type === 'reading';
+      document.getElementById('question-type-label').textContent = isReading
+        ? 'Cách đọc Hiragana'
+        : 'Nghĩa tiếng Việt';
+      document.getElementById('question-type-label').className = isReading
+        ? 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300'
+        : 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300';
+
+      document.getElementById('question-word').textContent = q.word;
+      document.getElementById('question-prompt').textContent = isReading
+        ? 'Chọn cách đọc Hiragana đúng cho từ vựng trên:'
+        : 'Chọn nghĩa tiếng Việt đúng cho từ vựng trên:';
+
+      state.hintVisible = false;
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('hint-text').textContent = q.hint;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const choicesContainer = document.getElementById('choices-container');
+      choicesContainer.innerHTML = '';
+
+      q.choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = Boolean(existingAnswer);
+
+        let btnClass =
+          'w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 transition ';
+
+        if (!existingAnswer) {
+          btnClass +=
+            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-rose-400 dark:hover:border-rose-500 hover:bg-rose-50/40 dark:hover:bg-slate-800 cursor-pointer';
+        } else {
+          const isSelected = existingAnswer.selectedIndex === idx;
+          if (choice.isCorrect) {
+            btnClass +=
+              'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 cursor-default';
+          } else if (isSelected && !choice.isCorrect) {
+            btnClass +=
+              'border-rose-500 bg-rose-50 dark:bg-rose-950/45 text-rose-950 dark:text-rose-100 cursor-default';
+          } else {
+            btnClass +=
+              'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 opacity-60 cursor-default';
+          }
+        }
+
+        btn.className = btnClass;
+        btn.onclick = () => handleSelectChoice(idx);
+
+        const badge = document.createElement('span');
+        badge.className =
+          'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ' +
+          (existingAnswer && choice.isCorrect
+            ? 'bg-emerald-600 text-white'
+            : existingAnswer && existingAnswer.selectedIndex === idx && !choice.isCorrect
+            ? 'bg-rose-600 text-white'
+            : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200');
+        badge.textContent = labels[idx];
+
+        const textSpan = document.createElement('span');
+        textSpan.className =
+          (isReading ? 'jp-display text-base sm:text-lg font-bold ' : 'text-sm sm:text-base font-semibold ') +
+          'leading-snug';
+        textSpan.textContent = choice.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+        choicesContainer.appendChild(btn);
+      });
+
+      renderFeedback(q, existingAnswer);
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.textContent = state.currentIndex === total - 1 ? 'Xem tổng kết ✓' : 'Câu tiếp theo →';
+    }
+
+    function handleSelectChoice(choiceIndex) {
+      const q = state.questions[state.currentIndex];
+      if (state.answers[q.uid]) return;
+
+      const selectedChoice = q.choices[choiceIndex];
+      state.answers[q.uid] = {
+        selectedIndex: choiceIndex,
+        isCorrect: Boolean(selectedChoice.isCorrect)
+      };
+
+      renderQuestion();
+    }
+
+    function renderFeedback(q, answerObj) {
+      const box = document.getElementById('feedback-box');
+      if (!answerObj) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const correctChoice = q.choices.find(c => c.isCorrect);
+      box.classList.remove('hidden');
+
+      if (answerObj.isCorrect) {
+        box.className =
+          'mt-6 p-4 sm:p-5 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/35 animate-fade-up';
+        document.getElementById('feedback-icon').textContent = '✅';
+        document.getElementById('feedback-title').className =
+          'font-bold text-base text-emerald-800 dark:text-emerald-300';
+        document.getElementById('feedback-title').textContent = 'Chính xác!';
+        document.getElementById('feedback-detail').textContent =
+          `Đáp án đúng là "${correctChoice.text}".`;
+      } else {
+        box.className =
+          'mt-6 p-4 sm:p-5 rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/35 animate-fade-up';
+        document.getElementById('feedback-icon').textContent = '❌';
+        document.getElementById('feedback-title').className =
+          'font-bold text-base text-rose-800 dark:text-rose-300';
+        document.getElementById('feedback-title').textContent = 'Chưa chính xác';
+        document.getElementById('feedback-detail').textContent =
+          `Bạn chọn "${q.choices[answerObj.selectedIndex].text}". Đáp án đúng là "${correctChoice.text}".`;
+      }
+
+      document.getElementById('feedback-vocab-info').textContent =
+        `Từ vựng: ${q.word} [${q.reading}] — Nghĩa: ${q.meaning}. ${q.note}`;
+    }
+
+    function toggleHint() {
+      state.hintVisible = !state.hintVisible;
+      document.getElementById('hint-box').classList.toggle('hidden', !state.hintVisible);
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        renderSummary();
+      }
+    }
+
+    function renderSummary() {
+      const total = state.questions.length;
+      let correct = 0;
+      let wrongOrSkipped = 0;
+
+      state.questions.forEach(q => {
+        const ans = state.answers[q.uid];
+        if (ans && ans.isCorrect) correct++;
+        else wrongOrSkipped++;
+      });
+
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const scoreOutOf10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+
+      document.getElementById('sum-score').textContent = `${scoreOutOf10}/10`;
+      document.getElementById('sum-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('sum-correct').textContent = correct;
+      document.getElementById('sum-wrong').textContent = wrongOrSkipped;
+      document.getElementById('wrong-count-btn').textContent = wrongOrSkipped;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      retryBtn.classList.toggle('hidden', wrongOrSkipped === 0);
+
+      document.getElementById('summary-subtitle').textContent =
+        `Bạn đã hoàn thành ${total} câu hỏi với ${correct} câu đúng và ${wrongOrSkipped} câu sai hoặc bỏ qua.`;
+
+      const badge = document.getElementById('summary-badge');
+      if (accuracy >= 90) {
+        badge.textContent = 'Xuất sắc! Rất vững từ vựng';
+        badge.className =
+          'inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 mb-3';
+      } else if (accuracy >= 70) {
+        badge.textContent = 'Khá tốt! Tiếp tục phát huy';
+        badge.className =
+          'inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300 mb-3';
+      } else {
+        badge.textContent = 'Cần ôn thêm các từ chưa chuẩn';
+        badge.className =
+          'inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 mb-3';
+      }
+
+      const listEl = document.getElementById('summary-list');
+      listEl.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const ans = state.answers[q.uid];
+        const isCorrect = Boolean(ans && ans.isCorrect);
+        const correctChoice = q.choices.find(c => c.isCorrect);
+        const userChoiceText = ans ? q.choices[ans.selectedIndex].text : 'Chưa trả lời';
+
+        const row = document.createElement('div');
+        row.className =
+          'p-4 rounded-xl border ' +
+          (isCorrect
+            ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20'
+            : 'border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20');
+
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                Câu ${idx + 1}
+              </span>
+              <span class="jp-display text-lg font-bold text-slate-900 dark:text-white">${q.word}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                (${q.type === 'reading' ? 'Cách đọc Hiragana' : 'Nghĩa tiếng Việt'})
+              </span>
+            </div>
+            <span class="text-xs font-bold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+              ${isCorrect ? '✓ Đúng' : '✕ Sai / Bỏ qua'}
+            </span>
+          </div>
+          <div class="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-0.5">
+            <div>Đáp án đúng: <strong class="text-emerald-700 dark:text-emerald-300">${correctChoice.text}</strong></div>
+            ${!isCorrect ? `<div>Lựa chọn của bạn: <span class="text-rose-700 dark:text-rose-300">${userChoiceText}</span></div>` : ''}
+            <div class="text-xs text-slate-500 dark:text-slate-400 pt-0.5 jp-display">
+              ${q.reading} — ${q.meaning}
+            </div>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      switchView('summary');
+    }
+
+    function renderVocabDirectory(scope = 'all') {
+      const container = document.getElementById('vocab-directory');
+      container.innerHTML = '';
+
+      const list =
+        scope === 'part1'
+          ? VOCABULARY_57.filter(v => v.part === 1)
+          : scope === 'part2'
+          ? VOCABULARY_57.filter(v => v.part === 2)
+          : VOCABULARY_57;
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className =
+          'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-rose-300 dark:hover:border-rose-700 transition select-none cursor-pointer';
+        card.title = 'Bấm để hiện/ẩn Hiragana và nghĩa';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-0.5">
+            <span>#${item.id}</span>
+            <span>P${item.part}</span>
+          </div>
+          <div class="jp-display text-base font-bold text-slate-900 dark:text-white truncate">${item.word}</div>
+          <div class="vocab-reveal hidden mt-1.5 pt-1.5 border-t border-slate-200 dark:border-slate-700 text-xs space-y-0.5">
+            <div class="jp-display font-semibold text-rose-600 dark:text-rose-400">${item.reading}</div>
+            <div class="text-slate-600 dark:text-slate-300 leading-tight">${item.meaning}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          const reveal = card.querySelector('.vocab-reveal');
+          reveal.classList.toggle('hidden');
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      try {
+        localStorage.setItem('jp_quiz_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem('jp_quiz_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('theme-icon').textContent = '☀️';
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateSetupCounts();
+      renderVocabDirectory('all');
+    });
+  </script>
+</body>
+</html>
